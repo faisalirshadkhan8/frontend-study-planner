@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Design tokens (handcrafted palette & rhythm) */
+:root {
+	--sb-radius-sm: 6px;
+	--sb-radius: 14px;
+	--sb-radius-lg: 24px;
+	--sb-color-accent: 220 85% 52%; /* custom blue */
+	--sb-color-accent-soft: 220 90% 96%;
+	--sb-color-bg: 48 33% 98%;
+	--sb-color-border: 228 16% 88%;
+	--sb-color-ink: 222 47% 11%;
+	--sb-font-stack: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { font-family: var(--sb-font-stack); background: hsl(var(--sb-color-bg)); }
+
+/* Scrollbars (light, unobtrusive) */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: hsl(var(--sb-color-border)) transparent;
+}
+*::-webkit-scrollbar { width: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: hsl(var(--sb-color-border)); border-radius: 4px; }
+*::-webkit-scrollbar-thumb:hover { background: hsl(var(--sb-color-border) / .8); }
+
+/* Selection */
+::selection { background: hsl(var(--sb-color-accent) / .18); }
+
+/* Chat bubbles */
+.chat-bubble {
+	position: relative;
+	padding: .625rem .9rem .7rem;
+	line-height: 1.35;
+	border-radius: var(--sb-radius);
+	font-size: .915rem;
+	box-shadow: 0 1px 2px hsl(220 14% 10% / .05), 0 2px 4px hsl(220 14% 10% / .04);
+	animation: bubble-in .35s ease;
+}
+
+.chat-bubble.user {
+	background: linear-gradient(145deg,hsl(var(--sb-color-accent)),hsl(var(--sb-color-accent)/.85));
+	color: #fff;
+	border-top-right-radius: var(--sb-radius-sm);
+}
+/* Tail for user bubble */
+.chat-bubble.user::after {
+	content: '';
+	position: absolute;
+	right: -4px; bottom: 6px;
+	width: 10px; height: 10px;
+	background: inherit;
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+	filter: brightness(.95);
+	border-top-right-radius: 2px;
+}
+
+.chat-bubble.assistant {
+	background: #fff;
+	border: 1px solid hsl(var(--sb-color-border));
+	border-top-left-radius: var(--sb-radius-sm);
+}
+.chat-bubble.assistant::after {
+	content: '';
+	position: absolute;
+	left: -4px; bottom: 6px;
+	width: 10px; height: 10px;
+	background: #fff;
+	border-left: 1px solid hsl(var(--sb-color-border));
+	border-bottom: 1px solid hsl(var(--sb-color-border));
+	clip-path: polygon(0 0, 0 100%, 100% 100%);
+	border-bottom-left-radius: 2px;
+}
+
+.chat-bubble.system {
+	background: hsl(48 33% 96%);
+	border: 1px dashed hsl(var(--sb-color-border));
+	color: hsl(var(--sb-color-ink) / .7);
+	font-size: .75rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+@keyframes bubble-in {
+	from { opacity: 0; transform: translateY(4px) scale(.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Avatars */
+.avatar {
+	width: 28px; height: 28px;
+	flex: none;
+	border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	font-size: .65rem; font-weight: 600;
+	letter-spacing: .05em;
+	background: linear-gradient(140deg,hsl(var(--sb-color-accent) / .15),hsl(var(--sb-color-accent) / .45));
+	color: hsl(var(--sb-color-accent) / .9);
+	border: 1px solid hsl(var(--sb-color-accent) / .25);
+	backdrop-filter: blur(4px);
+}
+.avatar.assistant { background: linear-gradient(140deg,#fff,hsl(var(--sb-color-accent-soft))); color: hsl(var(--sb-color-ink) / .75); }
+.avatar.user { background: linear-gradient(140deg,hsl(var(--sb-color-accent) / .85),hsl(var(--sb-color-accent))); color: #fff; border: none; }
+
+/* Subtle hover for doc cards */
+.doc-card { transition: background-color .25s, box-shadow .25s, transform .25s; }
+.doc-card:hover { background: #fff; box-shadow: 0 3px 6px -2px hsl(220 14% 10% / .08); transform: translateY(-1px); }
+
+/* Button microinteraction */
+button:not(:disabled):active { transform: translateY(1px); }
+
+/* Reduce tap highlight on mobile */
+* { -webkit-tap-highlight-color: transparent; }
+
+
+
